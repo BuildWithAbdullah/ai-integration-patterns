@@ -1,0 +1,48 @@
+name: pages
+
+# Publishes the live lab. The page imports pairs/, src/ and the catalogue
+# exactly as the suite does; nothing is bundled or rewritten, so what runs in
+# the browser is what the tests ran.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: the suite must pass before the lab is published
+        run: npm test && npm run verify
+      - name: assemble the site
+        run: |
+          mkdir -p _site/tools
+          cp -r site/. _site/
+          cp -r pairs src _site/
+          cp tools/catalogue.mjs _site/tools/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,57 @@
+:root{--bg:#0b0f14;--panel:#121821;--line:#223041;--text:#e7edf3;--muted:#9aa8b8;--accent:#7cc4ff;--red:#ff7a7a;--green:#5fd49a;--amber:#f2c14e;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--text);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0}
+a{color:var(--accent)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:#fff;color:#000;padding:8px 12px;z-index:9}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.top{border-bottom:1px solid var(--line);background:radial-gradient(1200px 400px at 20% -10%,#163150 0,transparent 60%);padding:72px 0 48px}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:var(--accent);margin:0 0 12px;font-weight:600}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:0 0 18px;max-width:880px;letter-spacing:-.01em}
+.lede{color:var(--muted);max-width:760px;font-size:18px;margin:0 0 28px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+button.primary{background:var(--accent);color:#04121f;border:0;border-radius:10px;padding:14px 22px;font-family:inherit;font-size:16px;font-weight:600;line-height:1;cursor:pointer}
+button.primary:disabled{opacity:.6;cursor:progress}
+button.primary:focus-visible,.ghost:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ghost{border:1px solid var(--line);border-radius:10px;padding:13px 20px;text-decoration:none;color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:36px 0 14px}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stats div{display:flex;flex-direction:column;justify-content:space-between}
+.stats dt{color:var(--muted);font-size:13px}
+.stats dd{margin:6px 0 0;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.note{color:var(--muted);font-size:14px;margin:0}
+.section{font-size:24px;margin:56px 0 8px}
+.sub{color:var(--muted);margin:0 0 20px;max-width:760px}
+.pairs{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:16px}
+.pair{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.pair-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.num{font:700 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.pair h3{margin:0;font-size:18px;flex:1 1 320px}
+.state{font-size:13px;border-radius:999px;padding:5px 12px;border:1px solid var(--line);color:var(--muted)}
+.state[data-state=running]{color:var(--accent);border-color:var(--accent)}
+.state[data-state=pass]{color:var(--green);border-color:var(--green)}
+.state[data-state=fail]{color:var(--red);border-color:var(--red)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.side{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#0e141c}
+.side h4{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.naive h4{color:var(--red)}
+.fixed h4{color:var(--green)}
+.verdict{margin:6px 0 10px;font-weight:600}
+.chips{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:8px}
+.chip{display:grid;gap:2px;border-left:3px solid var(--line);padding:4px 0 4px 10px;font-size:14px;color:var(--muted)}
+.chip b{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.chip.red b{color:var(--red)}.chip.green b{color:var(--green)}.chip.amber b{color:var(--amber)}.chip.neutral b{color:var(--muted)}
+.chip code{font:600 12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text)}
+.chip.red{border-color:var(--red)}
+.chip.green{border-color:var(--green)}
+.chip.amber{border-color:var(--amber)}
+.src{font:13px ui-monospace,SFMono-Regular,Menlo,monospace}
+.timing{color:var(--muted);font-size:13px;margin:10px 0 0;min-height:1em}
+.rejected{display:grid;gap:10px}
+.rejected details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.rejected summary{cursor:pointer;font-weight:600}
+.rejected ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.foot{border-top:1px solid var(--line);margin-top:64px;padding:28px 0;color:var(--muted);font-size:14px}
+@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.sides{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

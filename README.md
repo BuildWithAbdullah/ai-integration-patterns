@@ -1,11 +1,19 @@
+<p align="center"><img src=".github/assets/banner.png" alt="AI Integration Patterns: 158 tests, 497 repository assertions, 10 fail and pass pairs, 61 failure modes, 0 dependencies" width="100%"></p>
+
 # AI Integration Patterns
+
+[![verify](https://github.com/BuildWithAbdullah/ai-integration-patterns/actions/workflows/verify.yml/badge.svg)](https://github.com/BuildWithAbdullah/ai-integration-patterns/actions/workflows/verify.yml)
+[![live lab](https://img.shields.io/badge/live%20lab-run%20it%20in%20your%20browser-7cc4ff)](https://buildwithabdullah.github.io/ai-integration-patterns/)
+![dependencies](https://img.shields.io/badge/dependencies-0-5fd49a)
+![node](https://img.shields.io/badge/node-%3E%3D20-9aa8b8)
+![licence](https://img.shields.io/badge/licence-MIT-9aa8b8)
 
 The parts of putting a language model behind a website that are ordinary
 engineering: transport, failure, streaming, structured output, tool calls, the
 trust boundary, and a cost ceiling.
 
 `npm test` runs 158 tests. `npm run verify` makes
-487 assertions about the repository itself.
+497 assertions about the repository itself.
 No API key, no network, no dependencies.
 
 Every module here is paired with a naive implementation of the same thing, in
@@ -13,6 +21,17 @@ Every module here is paired with a naive implementation of the same thing, in
 10 fail and pass pairs and 61 catalogued failure modes, and
 `docs/04-what-this-repository-got-wrong.md` lists the fifteen defects this
 repository shipped before any of that existed.
+
+## See it run
+
+The [live lab](https://buildwithabdullah.github.io/ai-integration-patterns/?run)
+loads the ten pairs straight from this repository and runs every probe in your
+browser, against the naive side and the fixed side. It applies the same grading
+as the suite: each naive side must reproduce exactly the defects it declares,
+and each fixed side must show exactly the known limits it declares, no more and
+no fewer.
+
+<p align="center"><a href="https://buildwithabdullah.github.io/ai-integration-patterns/?run"><img src=".github/assets/lab.png" alt="The live lab after a run: ten of ten pairs run, ten defects reproduced on the naive side, ten cleared on the fixed side, five known limits still observed" width="100%"></a></p>
 
 ## What this repository is, and is not
 
@@ -158,7 +177,7 @@ revision is a change in one file, and `docs/01-server-proxy.md` says which.
 
 ```bash
 npm test          # 158 tests, no API key, no network
-npm run verify    # 487 assertions about the repository, and the suite again
+npm run verify    # 497 assertions about the repository, and the suite again
 npm run check     # syntax-check the reference Express proxy
 npm run catalogue # regenerate docs/05-failure-modes.md (pipe with node, not npm run)
 ```

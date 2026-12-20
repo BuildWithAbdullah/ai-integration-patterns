@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Integration Patterns: live lab</title>
+<meta name="description" content="Ten defects that ship in ordinary language model integrations, reproduced live in your browser against a naive implementation and the fixed one. No API key, no network.">
+<meta property="og:title" content="AI Integration Patterns: live lab">
+<meta property="og:description" content="Ten integration defects, reproduced live in your browser. Naive side fails, fixed side passes, known limits stay visible.">
+<meta property="og:image" content="https://buildwithabdullah.github.io/ai-integration-patterns/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lab</a>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">AI Integration Patterns</p>
+    <h1>Ten ways a language model integration breaks in production, run live in your browser</h1>
+    <p class="lede">Each pair below holds the ordinary first attempt at a problem and the version in this repository. Press run and both are driven by the same probe, here, in this tab. The naive side has to fail. The fixed side has to pass. Where a limit remains, it stays on screen rather than in a footnote.</p>
+    <div class="actions">
+      <button id="run" class="primary" type="button">Run all ten pairs</button>
+      <a class="ghost" href="https://github.com/BuildWithAbdullah/ai-integration-patterns">Read the source</a>
+    </div>
+    <dl class="stats" aria-live="polite">
+      <div><dt>Pairs run</dt><dd id="s-run">0 of 10</dd></div>
+      <div><dt>Defects reproduced on the naive side</dt><dd id="s-naive">0</dd></div>
+      <div><dt>Defects cleared by the fixed side</dt><dd id="s-fixed">0</dd></div>
+      <div><dt>Known limits still observed</dt><dd id="s-res">0</dd></div>
+    </dl>
+    <p class="note">No API key, no network, no dependencies. The modules are the same files the test suite imports, served as they are.</p>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <h2 class="section">The pairs</h2>
+  <ol id="pairs" class="pairs"></ol>
+  <h2 class="section">What the repository refuses outright</h2>
+  <p class="sub">Every entry is driven out of a real call against a real module in the test suite. An id nothing can produce fails the build, and so does an error no entry names.</p>
+  <div id="rejected" class="rejected"></div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Built by <a href="https://workwithabdullah.dev">Abdullah Shabbir</a> at <a href="https://webwrightlabs.com/?utm_source=ai-integration-patterns">Webwright Labs</a>, an AI and web engineering studio. MIT licence.</p>
+  </div>
+</footer>
+<script type="module" src="lab.js"></script>
+</body>
+</html>
