@@ -1,41 +1,93 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Integration Patterns: live lab</title>
 <meta name="description" content="Ten defects that ship in ordinary language model integrations, reproduced live in your browser against a naive implementation and the fixed one. No API key, no network.">
+<meta name="theme-color" content="#0b0f14">
+<meta property="og:type" content="website">
 <meta property="og:title" content="AI Integration Patterns: live lab">
-<meta property="og:description" content="Ten integration defects, reproduced live in your browser. Naive side fails, fixed side passes, known limits stay visible.">
+<meta property="og:description" content="Ten integration defects, reproduced live in your browser. The naive side fails, the fixed side passes, and the known limits stay visible.">
 <meta property="og:image" content="https://buildwithabdullah.github.io/ai-integration-patterns/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f14'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%235fd49a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="modulepreload" href="pairs/index.mjs">
+<link rel="modulepreload" href="tools/catalogue.mjs">
 <link rel="stylesheet" href="lab.css">
+<script>
+  try {
+    var saved = localStorage.getItem('aip-theme');
+    document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  } catch (e) {}
+</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the lab</a>
+<a class="skip" href="#main">Skip to the pairs</a>
 <header class="top">
   <div class="wrap">
-    <p class="eyebrow">AI Integration Patterns</p>
-    <h1>Ten ways a language model integration breaks in production, run live in your browser</h1>
-    <p class="lede">Each pair below holds the ordinary first attempt at a problem and the version in this repository. Press run and both are driven by the same probe, here, in this tab. The naive side has to fail. The fixed side has to pass. Where a limit remains, it stays on screen rather than in a footnote.</p>
+    <nav class="bar" aria-label="Lab">
+      <p class="eyebrow">AI Integration Patterns <span class="tag">Live lab</span></p>
+      <div class="bar-actions">
+        <a class="mini" href="https://github.com/BuildWithAbdullah/ai-integration-patterns">GitHub</a>
+        <button id="theme" class="mini" type="button" aria-pressed="false"><span>Light theme</span></button>
+      </div>
+    </nav>
+    <h1>Ten ways a language model integration breaks in production. <em>Watch each one fail, then watch the fix hold.</em></h1>
+    <p class="lede">Every pair below is the ordinary first attempt at a real integration problem next to the version this repository ships. One click runs the same probe against both, here in your browser, with the same grading the test suite uses.</p>
+    <ol class="legend" aria-label="How to read a run">
+      <li><span class="dot red" aria-hidden="true"></span><span><b>Naive fails.</b> The defect reproduces, every time, on purpose.</span></li>
+      <li><span class="dot green" aria-hidden="true"></span><span><b>Fixed passes.</b> The shipped code clears that exact defect.</span></li>
+      <li><span class="dot amber" aria-hidden="true"></span><span><b>Limits stay visible.</b> What no code can fix is shown, not hidden.</span></li>
+    </ol>
     <div class="actions">
       <button id="run" class="primary" type="button">Run all ten pairs</button>
-      <a class="ghost" href="https://github.com/BuildWithAbdullah/ai-integration-patterns">Read the source</a>
+      <a class="ghost" href="#pairs">Pick a single pair</a>
     </div>
-    <dl class="stats" aria-live="polite">
+    <dl class="stats">
       <div><dt>Pairs run</dt><dd id="s-run">0 of 10</dd></div>
       <div><dt>Defects reproduced on the naive side</dt><dd id="s-naive">0</dd></div>
       <div><dt>Defects cleared by the fixed side</dt><dd id="s-fixed">0</dd></div>
       <div><dt>Known limits still observed</dt><dd id="s-res">0</dd></div>
     </dl>
-    <p class="note">No API key, no network, no dependencies. The modules are the same files the test suite imports, served as they are.</p>
+    <p class="note">No API key, no network calls, no dependencies. The modules are the same files the test suite imports, served unchanged.</p>
   </div>
 </header>
+<aside id="runbar" class="runbar" aria-label="Run progress" hidden>
+  <div class="wrap runbar-in">
+    <div class="runbar-meter" role="progressbar" aria-label="Pairs run" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span id="rb-fill"></span></div>
+    <dl class="runbar-stats">
+      <div><dt>Pairs run</dt><dd id="rb-run">0 of 10</dd></div>
+      <div><dt>Reproduced</dt><dd id="rb-naive" class="t-red">0</dd></div>
+      <div><dt>Cleared</dt><dd id="rb-fixed" class="t-green">0</dd></div>
+      <div><dt>Known limits</dt><dd id="rb-res" class="t-amber">0</dd></div>
+    </dl>
+  </div>
+</aside>
+<p id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 <main id="main" class="wrap">
-  <h2 class="section">The pairs</h2>
+  <h2 class="section">The ten pairs</h2>
+  <p class="sub">Run one on its own, open its code beside the shipped version, or copy a link straight to it.</p>
   <ol id="pairs" class="pairs"></ol>
+  <section id="summary" class="summary" tabindex="-1" aria-labelledby="summary-title" hidden>
+    <p class="eyebrow">Run complete</p>
+    <h2 id="summary-title"></h2>
+    <dl class="summary-grid">
+      <div><dt>Pairs matching their declaration</dt><dd id="sm-match"></dd></div>
+      <div><dt>Defects reproduced on the naive side</dt><dd id="sm-naive" class="t-red"></dd></div>
+      <div><dt>Defects cleared by the fixed side</dt><dd id="sm-fixed" class="t-green"></dd></div>
+      <div><dt>Known limits still observed</dt><dd id="sm-res" class="t-amber"></dd></div>
+    </dl>
+    <p id="sm-text" class="sub"></p>
+    <div class="actions">
+      <button id="again" class="primary" type="button">Run all ten again</button>
+      <a class="ghost" href="https://github.com/BuildWithAbdullah/ai-integration-patterns">Read the source on GitHub</a>
+    </div>
+  </section>
   <h2 class="section">What the repository refuses outright</h2>
-  <p class="sub">Every entry is driven out of a real call against a real module in the test suite. An id nothing can produce fails the build, and so does an error no entry names.</p>
+  <p class="sub">Each of these is driven out of a real call against a real module in the test suite. An entry nothing can produce fails the build, and so does an error no entry names.</p>
   <div id="rejected" class="rejected"></div>
 </main>
 <footer class="foot">

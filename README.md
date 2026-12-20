@@ -26,12 +26,21 @@ repository shipped before any of that existed.
 
 The [live lab](https://buildwithabdullah.github.io/ai-integration-patterns/?run)
 loads the ten pairs straight from this repository and runs every probe in your
-browser, against the naive side and the fixed side. It applies the same grading
-as the suite: each naive side must reproduce exactly the defects it declares,
-and each fixed side must show exactly the known limits it declares, no more and
-no fewer.
+browser, against the naive side and the fixed side, with the same grading as
+the suite: each naive side must reproduce exactly the defects it declares, and
+each fixed side must show exactly the known limits it declares, no more and no
+fewer. Nothing is bundled or rewritten on the way; the page imports the files
+the tests import.
 
-<p align="center"><a href="https://buildwithabdullah.github.io/ai-integration-patterns/?run"><img src=".github/assets/lab.png" alt="The live lab after a run: ten of ten pairs run, ten defects reproduced on the naive side, ten cleared on the fixed side, five known limits still observed" width="100%"></a></p>
+<p align="center"><a href="https://buildwithabdullah.github.io/ai-integration-patterns/?run"><img src=".github/assets/lab.png" alt="The live lab mid run: a sticky progress bar shows two of ten pairs run, and the active pair shows its naive side failing in red and its fixed side passing in green" width="100%"></a></p>
+
+Any pair can be run on its own, and its code opened with the naive version
+beside the shipped one, differing lines marked, the probe that grades both one
+tab away. Each pair has its own link, so a single defect can be shared and
+watched in isolation, for example
+[pair 01](https://buildwithabdullah.github.io/ai-integration-patterns/?pair=01#pair-01).
+
+<p align="center"><img src=".github/assets/lab-code.png" alt="Pair 01 opened in the lab: the naive streaming parser beside the shipped one, with the lines unique to each side marked" width="100%"></p>
 
 ## What this repository is, and is not
 
@@ -80,18 +89,18 @@ and exactly what the fixed side must still exhibit. Both are asserted in both
 directions, so a defect that stops reproducing fails the build, and so does a
 fix that appears to clear a limit this repository says it cannot clear.
 
-| Pair | What the naive version does |
-|---|---|
-| [01](pairs/01-chunk-boundary) | Parses each read in isolation, so an event split across two reads is dropped |
-| [02](pairs/02-prototype-keys) | Uses `key in value`, so `constructor` satisfies a closed schema and `toString` satisfies `required` |
-| [03](pairs/03-unenforced-constraints) | Ignores the keywords it does not implement, so `minLength: 8` accepts the empty string |
-| [04](pairs/04-retry-after-ceiling) | Obeys `Retry-After: 3600` literally, parking a request handler for an hour |
-| [05](pairs/05-budget-reservation) | Checks, awaits, then records, so every concurrent request measures against the same stale total |
-| [06](pairs/06-abort-while-idle) | Checks the abort signal once per event, so a quiet stream cannot be cancelled |
-| [07](pairs/07-unredacted-context) | Has a redaction function beside the message builder and never calls it |
-| [08](pairs/08-repair-on-truncation) | Sends a truncated response back for repair, buying the same truncation twice |
-| [09](pairs/09-array-root) | Scans for `{`, so an array at the root is reported as no JSON at all |
-| [10](pairs/10-identity-leak) | Prunes the entries in each window and keeps one Map key per address ever seen |
+| Pair | What the naive version does | Watch it |
+|---|---|---|
+| [01](pairs/01-chunk-boundary) | Parses each read in isolation, so an event split across two reads is dropped | [run in the lab](https://buildwithabdullah.github.io/ai-integration-patterns/?pair=01#pair-01) |
+| [02](pairs/02-prototype-keys) | Uses `key in value`, so `constructor` satisfies a closed schema and `toString` satisfies `required` | [run in the lab](https://buildwithabdullah.github.io/ai-integration-patterns/?pair=02#pair-02) |
+| [03](pairs/03-unenforced-constraints) | Ignores the keywords it does not implement, so `minLength: 8` accepts the empty string | [run in the lab](https://buildwithabdullah.github.io/ai-integration-patterns/?pair=03#pair-03) |
+| [04](pairs/04-retry-after-ceiling) | Obeys `Retry-After: 3600` literally, parking a request handler for an hour | [run in the lab](https://buildwithabdullah.github.io/ai-integration-patterns/?pair=04#pair-04) |
+| [05](pairs/05-budget-reservation) | Checks, awaits, then records, so every concurrent request measures against the same stale total | [run in the lab](https://buildwithabdullah.github.io/ai-integration-patterns/?pair=05#pair-05) |
+| [06](pairs/06-abort-while-idle) | Checks the abort signal once per event, so a quiet stream cannot be cancelled | [run in the lab](https://buildwithabdullah.github.io/ai-integration-patterns/?pair=06#pair-06) |
+| [07](pairs/07-unredacted-context) | Has a redaction function beside the message builder and never calls it | [run in the lab](https://buildwithabdullah.github.io/ai-integration-patterns/?pair=07#pair-07) |
+| [08](pairs/08-repair-on-truncation) | Sends a truncated response back for repair, buying the same truncation twice | [run in the lab](https://buildwithabdullah.github.io/ai-integration-patterns/?pair=08#pair-08) |
+| [09](pairs/09-array-root) | Scans for `{`, so an array at the root is reported as no JSON at all | [run in the lab](https://buildwithabdullah.github.io/ai-integration-patterns/?pair=09#pair-09) |
+| [10](pairs/10-identity-leak) | Prunes the entries in each window and keeps one Map key per address ever seen | [run in the lab](https://buildwithabdullah.github.io/ai-integration-patterns/?pair=10#pair-10) |
 
 ## The three things that actually matter
 
